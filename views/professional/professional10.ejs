@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Professional CV – Burgundy Prestige</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display+SC:wght@400;700&family=Crimson+Pro:wght@300;400;500;600&display=swap');
+    *{margin:0;padding:0;box-sizing:border-box;}
+    :root{
+      --burg:#6b1a2e;--burg-dark:#4a1020;--burg-lt:#f8eef1;--cream:#fdf6f0;
+      --gold:#c8a050;--white:#fff;--text:#2a1a1e;--muted:#8a7070;--border:#ddc8cc;--light:#fdf5f6;
+    }
+    body{font-family:'Crimson Pro',serif;font-size:11pt;color:var(--text);background:var(--white);width:210mm;min-height:297mm;margin:0 auto;}
+
+    /* PRESTIGE HEADER */
+    .header{background:var(--burg);position:relative;overflow:hidden;}
+    .header-bg-decor{position:absolute;right:-50px;top:-50px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,0.03);}
+    .header-bg-decor2{position:absolute;left:150px;bottom:-80px;width:200px;height:200px;border-radius:50%;background:rgba(200,160,80,0.05);}
+    .header-inner{position:relative;z-index:1;display:flex;align-items:stretch;}
+    .header-left{width:180px;background:var(--burg-dark);padding:24px 20px;display:flex;flex-direction:column;align-items:center;gap:12px;flex-shrink:0;}
+    .photo-crest{width:84px;height:84px;border-radius:50%;border:3px solid var(--gold);background:#8a3050;background-size:cover;background-position:center;}
+    .header-mono{font-family:'Playfair Display SC',serif;font-size:9pt;color:var(--gold);letter-spacing:3px;text-align:center;}
+    .header-right{flex:1;padding:24px 26px;}
+    .header-name{font-family:'Playfair Display SC',serif;font-size:22pt;color:var(--white);letter-spacing:1px;line-height:1.1;}
+    .header-title{font-size:10pt;color:rgba(200,160,80,0.9);font-weight:300;margin-top:6px;letter-spacing:2px;text-transform:uppercase;}
+    .gold-rule{border:none;border-top:1px solid rgba(200,160,80,0.4);margin:10px 0;}
+    .header-contacts{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;}
+    .hc{font-size:8.5pt;color:rgba(255,255,255,0.7);}
+    .hc b{color:var(--gold);font-weight:600;}
+    .burg-strip{height:4px;background:var(--gold);}
+    .cream-strip{height:2px;background:var(--burg);}
+
+    /* BODY */
+    .body{display:flex;}
+    .sidebar{width:195px;background:var(--burg-lt);border-right:1px solid var(--border);padding:18px 16px;flex-shrink:0;}
+    .main{flex:1;padding:20px 26px;background:var(--white);}
+
+    /* SIDEBAR */
+    .s-sec{margin-bottom:18px;}
+    .s-title{font-family:'Playfair Display SC',serif;font-size:7.5pt;color:var(--burg);letter-spacing:1px;border-bottom:1.5px solid var(--burg);padding-bottom:4px;margin-bottom:10px;}
+    .s-item{margin-bottom:7px;}
+    .s-key{font-size:7.5pt;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:0.5px;}
+    .s-val{font-size:8.5pt;color:var(--text);word-break:break-word;margin-top:1px;}
+    .skill-row{margin-bottom:9px;}
+    .skill-label{font-size:9pt;color:var(--text);margin-bottom:4px;display:flex;justify-content:space-between;}
+    .skill-lv{font-size:7.5pt;color:var(--muted);}
+    .skill-track{height:5px;background:var(--border);border-radius:3px;overflow:hidden;}
+    .skill-fill{height:100%;background:linear-gradient(90deg,var(--burg),#a03050);border-radius:3px;}
+    .lang-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;padding:3px 6px;border-radius:3px;}
+    .lang-nm{font-size:9pt;color:var(--text);}
+    .lang-badge{font-size:7pt;color:var(--burg);background:rgba(107,26,46,0.08);padding:2px 6px;border-radius:3px;border:1px solid rgba(107,26,46,0.2);}
+    .s-li{font-size:9pt;color:var(--text);margin-bottom:5px;padding-left:12px;position:relative;}
+    .s-li::before{content:'§';position:absolute;left:0;color:var(--gold);font-size:8pt;}
+
+    /* MAIN */
+    .section{margin-bottom:18px;}
+    .section-title{font-family:'Playfair Display SC',serif;font-size:12pt;color:var(--burg-dark);margin-bottom:10px;padding-bottom:5px;border-bottom:2px solid var(--burg);display:flex;align-items:baseline;gap:8px;}
+    .section-title-num{font-size:8pt;color:var(--gold);font-weight:600;}
+    .summary-text{font-size:10pt;line-height:1.75;color:var(--text);}
+    .entry{margin-bottom:14px;padding:8px 12px;border-radius:4px;border:1px solid var(--border);background:var(--light);}
+    .entry-hd{display:flex;justify-content:space-between;align-items:flex-start;}
+    .entry-title{font-size:10.5pt;font-weight:600;color:var(--burg-dark);}
+    .entry-date{font-size:8pt;color:var(--burg);font-weight:600;background:var(--burg-lt);padding:2px 8px;border-radius:3px;white-space:nowrap;flex-shrink:0;}
+    .entry-sub{font-size:9.5pt;color:var(--burg);font-style:italic;margin-top:2px;}
+    .entry-meta{font-size:8.5pt;color:var(--muted);}
+    .entry-desc{font-size:9.5pt;line-height:1.65;color:var(--text);margin-top:5px;}
+    .cert-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);}
+    .cert-row:last-child{border:none;}
+    .cert-name{font-size:10pt;font-weight:600;color:var(--burg-dark);}
+    .cert-meta{font-size:8.5pt;color:var(--muted);text-align:right;}
+    .ref-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+    .ref-card{background:var(--cream);border:1px solid var(--border);border-radius:4px;padding:10px;border-left:3px solid var(--gold);}
+    .ref-name{font-size:10pt;font-weight:600;color:var(--burg-dark);}
+    .ref-detail{font-size:8.5pt;color:var(--muted);margin-top:2px;}
+    .tags{display:flex;flex-wrap:wrap;gap:6px;}
+    .tag{background:var(--burg-lt);border:1px solid var(--border);color:var(--burg);font-size:8.5pt;padding:4px 12px;border-radius:3px;font-weight:500;}
+    .footer{background:var(--burg-dark);padding:8px 26px;display:flex;justify-content:space-between;}
+    .footer-text{font-size:7pt;color:rgba(255,255,255,0.3);}
+    .footer-brand{font-size:7pt;color:var(--gold);font-weight:600;letter-spacing:1.5px;font-family:'Playfair Display SC',serif;}
+  </style>
+</head>
+<body>
+  <!-- PRESTIGE HEADER -->
+  <div class="header">
+    <div class="header-bg-decor"></div>
+    <div class="header-bg-decor2"></div>
+    <div class="header-inner">
+      <div class="header-left">
+        <% if(personalInfo.photoDataUri){ %>
+          <div class="photo-crest" style="background-image:url('<%- personalInfo.photoDataUri %>')"></div>
+        <% } else { %>
+          <div class="photo-crest"></div>
+        <% } %>
+        <div class="header-mono">C·V</div>
+      </div>
+      <div class="header-right">
+        <div class="header-name"><%= personalInfo.firstName %><% if(personalInfo.lastName){ %> <%= personalInfo.lastName %><% } %></div>
+        <% if(personalInfo.title){ %><div class="header-title"><%= personalInfo.title %></div><% } %>
+        <hr class="gold-rule"/>
+        <div class="header-contacts">
+          <% if(personalInfo.email){ %><span class="hc"><b>✉</b> <%= personalInfo.email %></span><% } %>
+          <% if(personalInfo.phone){ %><span class="hc"><b>✆</b> <%= personalInfo.phone %></span><% } %>
+          <% if(personalInfo.address){ %><span class="hc"><b>⊙</b> <%= personalInfo.address %></span><% } %>
+          <% if(personalInfo.linkedin){ %><span class="hc"><b>in</b> <%= personalInfo.linkedin %></span><% } %>
+          <% if(personalInfo.github){ %><span class="hc"><b>gh</b> <%= personalInfo.github %></span><% } %>
+          <% if(personalInfo.portfolio){ %><span class="hc"><b>www</b> <%= personalInfo.portfolio %></span><% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="burg-strip"></div>
+
+  <div class="body">
+    <div class="sidebar">
+      <% if(skills && skills.length > 0){ %>
+      <div class="s-sec">
+        <div class="s-title">Core Skills</div>
+        <% skills.forEach(function(s){ if(s.skill){ var lv=(s.level||'').toLowerCase(); var pct=lv.indexOf('expert')>=0||lv.indexOf('advance')>=0?'90%':lv.indexOf('intermediate')>=0?'65%':lv.indexOf('beginner')>=0?'35%':'75%'; %>
+        <div class="skill-row"><div class="skill-label"><span><%= s.skill %></span><% if(s.level){ %><span class="skill-lv"><%= s.level %></span><% } %></div><div class="skill-track"><div class="skill-fill" style="width:<%- pct %>"></div></div></div>
+        <% }}) %>
+      </div>
+      <% } %>
+      <% if(languages && languages.length > 0){ %>
+      <div class="s-sec">
+        <div class="s-title">Languages</div>
+        <% languages.forEach(function(l){ if(l.language){ %><div class="lang-row"><span class="lang-nm"><%= l.language %></span><span class="lang-badge"><%= l.level||'–' %></span></div><% }}) %>
+      </div>
+      <% } %>
+      <% if(interests && interests.length > 0){ %>
+      <div class="s-sec">
+        <div class="s-title">Interests</div>
+        <% interests.forEach(function(i){ if(i.interest){ %><div class="s-li"><%= i.interest %></div><% }}) %>
+      </div>
+      <% } %>
+      <% if(jobPreferences && (jobPreferences.jobType||jobPreferences.workMode)){ %>
+      <div class="s-sec">
+        <div class="s-title">Preferences</div>
+        <% if(jobPreferences.jobType){ %><div class="s-item"><div class="s-key">Type</div><div class="s-val"><%= jobPreferences.jobType %></div></div><% } %>
+        <% if(jobPreferences.workMode){ %><div class="s-item"><div class="s-key">Mode</div><div class="s-val"><%= jobPreferences.workMode %></div></div><% } %>
+        <% if(jobPreferences.expectedSalary){ %><div class="s-item"><div class="s-key">Salary</div><div class="s-val"><%= jobPreferences.expectedSalary %></div></div><% } %>
+      </div>
+      <% } %>
+    </div>
+
+    <div class="main">
+      <% if(professionalSummary && professionalSummary.summary){ %>
+      <div class="section"><div class="section-title">Professional Profile</div><div class="summary-text"><%= professionalSummary.summary %></div></div>
+      <% } %>
+      <% if(careerObjective && careerObjective.objective){ %>
+      <div class="section"><div class="section-title">Career Objective</div><div class="summary-text"><%= careerObjective.objective %></div></div>
+      <% } %>
+      <% if(workExperience && workExperience.length > 0){ %>
+      <div class="section">
+        <div class="section-title">Professional Experience</div>
+        <% workExperience.forEach(function(w){ if(w.jobTitle||w.company){ %>
+        <div class="entry">
+          <div class="entry-hd"><div class="entry-title"><%= w.jobTitle||'' %></div><% if(w.startDate||w.endDate){ %><div class="entry-date"><%= w.startDate||'' %> – <%= w.endDate||'Present' %></div><% } %></div>
+          <% if(w.company){ %><div class="entry-sub"><%= w.company %><% if(w.location){ %> · <span style="color:var(--muted);font-style:normal"><%= w.location %></span><% } %></div><% } %>
+          <% if(w.description){ %><div class="entry-desc"><%= w.description %></div><% } %>
+        </div>
+        <% }}) %>
+      </div>
+      <% } %>
+      <% if(education && education.length > 0){ %>
+      <div class="section">
+        <div class="section-title">Education</div>
+        <% education.forEach(function(e){ if(e.degree||e.institution){ %>
+        <div class="entry">
+          <div class="entry-hd"><div class="entry-title"><%= e.degree||'' %><% if(e.field){ %> in <%= e.field %><% } %></div><% if(e.startYear||e.endYear){ %><div class="entry-date"><%= e.startYear||'' %>–<%= e.endYear||'' %></div><% } %></div>
+          <% if(e.institution){ %><div class="entry-sub"><%= e.institution %></div><% } %>
+          <% if(e.grade){ %><div class="entry-meta">GPA: <%= e.grade %></div><% } %>
+        </div>
+        <% }}) %>
+      </div>
+      <% } %>
+      <% if(projects && projects.length > 0){ %>
+      <div class="section">
+        <div class="section-title">Projects</div>
+        <% projects.forEach(function(p){ if(p.projectName){ %>
+        <div class="entry">
+          <div class="entry-hd"><div class="entry-title"><%= p.projectName %></div><% if(p.link){ %><div class="entry-date" style="font-size:7.5pt"><%= p.link %></div><% } %></div>
+          <% if(p.tech){ %><div class="entry-sub"><%= p.tech %></div><% } %>
+          <% if(p.description){ %><div class="entry-desc"><%= p.description %></div><% } %>
+        </div>
+        <% }}) %>
+      </div>
+      <% } %>
+      <% if(certifications && certifications.length > 0){ %>
+      <div class="section">
+        <div class="section-title">Certifications</div>
+        <% certifications.forEach(function(c){ if(c.certificate){ %>
+        <div class="cert-row"><div class="cert-name"><%= c.certificate %></div><div class="cert-meta"><% if(c.issuer){ %><%= c.issuer %><br/><% } %><% if(c.year){ %><%= c.year %><% } %></div></div>
+        <% }}) %>
+      </div>
+      <% } %>
+      <% if(internships && internships.length > 0){ %>
+      <div class="section">
+        <div class="section-title">Internships</div>
+        <% internships.forEach(function(i){ if(i.jobTitle||i.company){ %>
+        <div class="entry">
+          <div class="entry-hd"><div class="entry-title"><%= i.jobTitle||'' %></div><% if(i.startDate||i.endDate){ %><div class="entry-date"><%= i.startDate||'' %> – <%= i.endDate||'' %></div><% } %></div>
+          <% if(i.company){ %><div class="entry-sub"><%= i.company %></div><% } %>
+          <% if(i.description){ %><div class="entry-desc"><%= i.description %></div><% } %>
+        </div>
+        <% }}) %>
+      </div>
+      <% } %>
+      <% if(achievements && achievements.length > 0){ %>
+      <div class="section">
+        <div class="section-title">Achievements</div>
+        <div class="tags"><% achievements.forEach(function(a){ if(a.title){ %><span class="tag"><%= a.title %></span><% }}) %></div>
+      </div>
+      <% } %>
+      <% if(volunteerExperience && volunteerExperience.length > 0){ %>
+      <div class="section">
+        <div class="section-title">Volunteer Experience</div>
+        <% volunteerExperience.forEach(function(v){ if(v.role||v.organization){ %>
+        <div class="entry">
+          <div class="entry-hd"><div class="entry-title"><%= v.role||'' %></div><% if(v.startDate||v.endDate){ %><div class="entry-date"><%= v.startDate||'' %> – <%= v.endDate||'' %></div><% } %></div>
+          <% if(v.organization){ %><div class="entry-sub"><%= v.organization %></div><% } %>
+          <% if(v.description){ %><div class="entry-desc"><%= v.description %></div><% } %>
+        </div>
+        <% }}) %>
+      </div>
+      <% } %>
+      <% if(publications && publications.length > 0){ %>
+      <div class="section">
+        <div class="section-title">Publications</div>
+        <% publications.forEach(function(p){ if(p.title){ %><div class="entry"><div class="entry-title"><%= p.title %></div><% if(p.publisher||p.year){ %><div class="entry-meta"><%= p.publisher||'' %><% if(p.year){ %> · <%= p.year %><% } %></div><% } %></div><% }}) %>
+      </div>
+      <% } %>
+      <% if(references && references.length > 0){ %>
+      <div class="section">
+        <div class="section-title">References</div>
+        <div class="ref-grid"><% references.forEach(function(r){ if(r.name){ %><div class="ref-card"><div class="ref-name"><%= r.name %></div><% if(r.designation){ %><div class="ref-detail"><%= r.designation %></div><% } %><% if(r.company){ %><div class="ref-detail"><%= r.company %></div><% } %><% if(r.contact){ %><div class="ref-detail"><%= r.contact %></div><% } %></div><% }}) %></div>
+      </div>
+      <% } %>
+    </div>
+  </div>
+</body>
+</html>
